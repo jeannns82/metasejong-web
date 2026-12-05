@@ -1,5 +1,5 @@
 (function initHeaderNavigation() {
-    const APP_URL = 'https://hangulart.app';
+    const APP_URL = 'https://hmemeart.com/';
     const header = document.querySelector('body > header');
     const desktopNav = header?.querySelector('nav');
     const navList = desktopNav?.querySelector('ul');
@@ -15,7 +15,7 @@
         link.href = APP_URL;
         link.target = '_blank';
         link.rel = 'noopener noreferrer';
-        link.setAttribute('aria-label', 'HangulArt App 열기');
+        link.setAttribute('aria-label', '훈밈정음 App 열기 (새 탭)');
         const label = document.createElement('span');
         label.textContent = 'App';
         link.append(label);
