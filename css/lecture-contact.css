@@ -54,7 +54,7 @@ body.lecture-page > header nav a[aria-current] { color: var(--teal) !important; 
 .book img { display: block; width: 100%; height: auto; }
 .blue { width: 30%; left: 21%; top: 13%; transform: rotate(-13deg); }
 .green { width: 32%; left: 48%; top: 18%; transform: rotate(10deg); }
-.book-figure figcaption { display: flex; justify-content: space-between; padding-top: 8px; font-size: .8rem; color: #59665d; }
+.book-figure figcaption { text-align: right; padding-top: 8px; font-size: .8rem; color: #59665d; }
 .record-strip { background: #234c42; color: #f5f4e9; }
 .record-inner { display: grid; grid-template-columns: .62fr 1.18fr 1fr; align-items: center; gap: 30px; padding-block: 24px; }
 .record-inner h2 { font-size: .94rem; font-weight: 600; }
