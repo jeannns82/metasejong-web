@@ -31,12 +31,20 @@ body.lecture-page > header nav a[aria-current] { color: var(--color-teal-dark) !
 .hero {
     display: grid;
     grid-template-columns: minmax(0,2fr) minmax(0,3fr);
-    grid-template-areas: "details books";
-    align-items: center;
-    gap: clamp(28px,3.5vw,52px);
-    margin-bottom: clamp(32px,4vw,52px);
+    grid-template-areas: "details books" "records books";
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 28px clamp(28px,3.5vw,52px);
 }
-.hero-details { grid-area: details; max-width: 32em; color: var(--color-text); }
+.hero-details { grid-area: details; color: var(--color-text); }
+.hero-lead {
+    margin: 0 0 12px;
+    color: var(--color-teal-dark);
+    font-size: clamp(1.35rem,2vw,1.75rem);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -.035em;
+}
 .actions,.send-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
 .button {
     display: inline-flex; min-height: 44px; align-items: center; justify-content: center;
@@ -47,7 +55,7 @@ body.lecture-page > header nav a[aria-current] { color: var(--color-teal-dark) !
 .primary:hover { background: var(--color-teal); }
 .secondary { border-color: var(--color-line); background: var(--color-surface); color: var(--color-teal-dark); }
 .secondary:hover { border-color: var(--color-teal-soft); background: var(--color-paper-light); }
-.book-figure { grid-area: books; min-width: 0; align-self: center; }
+.book-figure { grid-area: books; min-width: 0; }
 .book-display {
     aspect-ratio: 1.52; position: relative; overflow: hidden;
     border: 1px solid var(--color-line); border-radius: 14px;
@@ -59,16 +67,21 @@ body.lecture-page > header nav a[aria-current] { color: var(--color-teal-dark) !
 .green { width: 38.5%; left: 49%; top: 10%; transform: rotate(7deg); }
 .book-figure figcaption { text-align: right; padding-top: 8px; font-size: .8125rem; color: var(--color-text-muted); }
 
-.record-inner {
-    display: grid; grid-template-columns: auto minmax(0,1fr); gap: 28px; align-items: center;
-    padding: 20px 28px; background: var(--color-surface-soft); border: 1px solid var(--color-line); border-radius: 16px;
+.hero-records { grid-area: records; align-self: end; }
+.hero-records h2 { padding-bottom: 8px; color: var(--color-teal-dark); font-size: 1rem; font-weight: 600; }
+.record-list { padding: 0; list-style: none; }
+.record-list li {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0,1fr);
+    align-items: baseline;
+    gap: 14px;
+    padding-block: 9px;
+    border-top: 1px solid var(--color-line);
 }
-.record-inner h2 { font-size: 1rem; font-weight: 600; color: var(--color-teal-dark); }
-.record-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; padding: 0; list-style: none; }
-.record-list li { border-inline-start: 1px solid var(--color-line); padding-inline-start: 20px; }
+.record-list li:last-child { padding-bottom: 0; }
 .record-list strong { color: var(--color-ink); font-size: 1rem; font-weight: 600; }
-.record-list p { color: var(--color-text); font-size: .9rem; }
-.record-list time { display: inline-block; margin-inline-start: 4px; color: var(--color-teal); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.record-list p { color: var(--color-text); font-size: .9rem; line-height: 1.45; }
+.record-list time { color: var(--color-teal); font-size: .875rem; font-variant-numeric: tabular-nums; }
 
 .section { padding-block: clamp(44px,5vw,72px); }
 .kicker { color: var(--color-teal); font-weight: 650; font-size: .875rem; letter-spacing: .04em; }
@@ -121,21 +134,19 @@ body.lecture-page > header nav a[aria-current] { color: var(--color-teal-dark) !
 
 @media (min-width: 769px) and (max-width: 1000px) {
     .programs { gap: 16px; }
-    .record-inner { grid-template-columns: 1fr; gap: 12px; }
+    .hero { grid-template-areas: "details books" "records records"; grid-template-rows: auto auto; }
+    .record-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+    .record-list li { display: block; padding-bottom: 0; }
     .course { padding: 20px; }
 }
 @media (max-width: 768px) {
     .header-inner > nav { display: none; }
-    .hero { grid-template: "books" auto "details" auto / minmax(0,1fr); gap: 16px; }
-    .hero-details { max-width: none; }
+    .hero { grid-template: "books" auto "details" auto "records" auto / minmax(0,1fr); gap: 24px; }
     .book-display { aspect-ratio: 1.4; }
     .blue { width: 40%; left: 9%; }
     .green { width: 42%; left: 48.5%; top: 10%; }
     .actions { margin-top: 20px; }
     .book-figure { width: min(100%, 600px); justify-self: center; }
-    .record-inner { grid-template-columns: 1fr; gap: 14px; padding: 18px; }
-    .record-list { gap: 14px; }
-    .record-list li { padding-inline-start: 12px; }
     .programs,.inquiry,.speakers-inner { grid-template-columns: 1fr; gap: 20px; }
     .formats strong { flex-basis: 100%; }
     .other-inner { grid-template-columns: 1fr; gap: 20px; }
@@ -143,10 +154,9 @@ body.lecture-page > header nav a[aria-current] { color: var(--color-teal-dark) !
 @media (max-width: 540px) {
     .profiles,#lecture-form { grid-template-columns: 1fr; }
     .profiles article + article { border-top: 1px solid var(--color-line); padding-top: 18px; }
-    .record-list { grid-template-columns: 1fr; gap: 12px; }
-    .record-list li { padding: 0; border-inline: 0; }
-    .record-list li + li { border-top: 1px solid var(--color-line); padding-top: 12px; }
 }
 @media (max-width: 360px) {
+    .hero-lead { text-wrap: balance; }
+    .hero-lead br { display: none; }
     .button { padding-inline: 14px; }
 }
