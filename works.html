@@ -246,7 +246,7 @@
         .work-card-featured {
             display: grid;
             grid-column: 1 / -1;
-            grid-template-areas: "intro" "characters" "palette";
+            grid-template-areas: "intro" "photo";
             align-items: center;
             gap: 18px;
             padding: clamp(18px, 2.6vw, 36px);
@@ -267,31 +267,12 @@
 
         .work-card-featured .work-card-description-ko { font-size: 16px; }
 
-        .hmeme-palette {
-            grid-area: palette;
+        .hmeme-photo {
+            grid-area: photo;
             display: block;
             width: 100%;
             height: auto;
-            border: 1px solid var(--color-line-light);
-            border-radius: 8px;
-        }
-
-        .hmeme-characters {
-            grid-area: characters;
-            position: relative;
-            aspect-ratio: 980 / 666;
-            overflow: hidden;
             border-radius: 10px;
-        }
-
-        /* Frame the character half of the original 2048 × 692 banner. */
-        .hmeme-characters img {
-            position: absolute;
-            top: -0.75%;
-            left: -105.1%;
-            width: 208.98%;
-            max-width: none;
-            height: auto;
         }
 
         .work-card-action {
@@ -313,11 +294,9 @@
             #works-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .work-card-featured {
                 grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
-                grid-template-areas: "intro characters" "palette characters";
+                grid-template-areas: "intro photo";
                 column-gap: clamp(26px, 3.5vw, 48px);
             }
-            .work-card-featured .work-card-info { align-self: end; }
-            .hmeme-palette { align-self: start; }
         }
 
         @media (max-width: 767px) {
@@ -403,10 +382,7 @@
                         <p class="work-card-description work-card-description-en" lang="en">Turn your name or a favorite word into patterns drawn from the colors of Hangul.</p>
                         <span class="work-card-action" id="hmeme-action">내 한글로 작품 만들기<span class="sr-only"> (새 탭)</span></span>
                     </div>
-                    <div class="hmeme-characters">
-                        <img src="images/works/hunmimjeongeum-banner.webp" width="2048" height="692" alt="곤룡포를 입은 킹세종과 파란 재킷을 입은 힙세종이 손을 흔드는 모습">
-                    </div>
-                    <img class="hmeme-palette" src="images/works/hangul-colors.webp" width="2048" height="721" alt="한글의 색표. 자음과 모음마다 대응하는 색과 색 이름을 나란히 보여줍니다.">
+                    <img class="hmeme-photo" src="images/works/hangul-notes-roses.webp" width="700" height="469" alt="붉은 장미를 가운데 두고 양옆에 놓인 연둣빛 ㅁ 노트와 흰색 ㅈ 노트">
                 </a>
             </div>
         </div>
