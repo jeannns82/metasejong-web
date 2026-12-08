@@ -1,22 +1,5 @@
 const worksData = [
     {
-        title: "The Hangul Colors",
-        description: "한글의 소리와 구조를 고유한 색으로 해석하는 컬러 아트 프로젝트입니다.",
-        descriptionEn: "A color art project that interprets the sound and structure of Hangul through a distinctive color system.",
-        type: "COLOR ART PROJECT",
-        image: "images/works/hangeul_color_note_kr.jpg",
-        visualClass: "work-card-image-hangul"
-    },
-    {
-        title: "K-Code Generator",
-        description: "한글의 소리와 구조를 색과 형태로 확장하는 시각언어 생성 도구입니다.",
-        descriptionEn: "A visual language generator that transforms Hangul sound and structure into color and form.",
-        type: "DIGITAL GENERATOR",
-        link: "https://hangulart.app",
-        image: null,
-        externalService: true
-    },
-    {
         title: "메타세종 굿즈(MetaSejong Goods)",
         description: "한글의 고유한 매력과 세종의 세계관을 담은 감각적인 굿즈 컬렉션",
         descriptionEn: "An art goods collection that captures the distinctive character of Hangul and the world of MetaSejong.",

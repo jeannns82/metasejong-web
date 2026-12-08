@@ -162,43 +162,8 @@ body.poster-theme::before {
     color: var(--color-coral);
 }
 
-.poster-theme .work-card-visual,
-.poster-theme .work-card-visual-kcode,
-.poster-theme .work-card-visual-art {
+.poster-theme .work-card-visual {
     background: #e8dfd1;
-}
-
-.poster-theme .work-card-visual-art > rect {
-    fill: #e8dfd1;
-}
-
-.poster-theme .work-card-visual-art g[fill="none"] {
-    stroke: var(--color-teal);
-}
-
-.poster-theme .work-card-visual-art g:nth-of-type(3) {
-    fill: var(--color-teal);
-}
-
-.poster-theme .work-card-visual-art g:nth-of-type(4) rect:nth-child(1) {
-    fill: var(--color-coral);
-}
-
-.poster-theme .work-card-visual-art g:nth-of-type(4) rect:nth-child(2) {
-    fill: var(--color-sand);
-}
-
-.poster-theme .work-card-visual-art g:nth-of-type(4) rect:nth-child(3) {
-    fill: var(--color-paper-light);
-}
-
-.poster-theme .work-card-visual-art path[stroke-dasharray] {
-    stroke: var(--color-paper-light);
-}
-
-.poster-theme .work-card-visual-art path:last-child {
-    fill: var(--color-gold-soft);
-    stroke: var(--color-teal);
 }
 
 /* Publication */

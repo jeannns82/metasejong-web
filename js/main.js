@@ -41,25 +41,7 @@ function renderWorks() {
             : `<div class="work-card group">`;
         const wrapperEnd = item.link ? `</a>` : `</div>`;
 
-        const visualContent = item.externalService ? `
-                    <svg class="work-card-visual-art" viewBox="0 0 720 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="한글의 소리와 구조가 색과 형태로 생성되는 추상 그래픽">
-                        <rect width="720" height="420" fill="#e8dfd1"/>
-                        <g opacity=".34" stroke="#fff9e9" stroke-width="1">
-                            <path d="M0 72h720M0 210h720M0 348h720"/><path d="M116 0v420M360 0v420M604 0v420"/>
-                        </g>
-                        <g fill="none" stroke="#326867" stroke-width="7">
-                            <path d="M-22 332L112 198h128v-120"/>
-                            <circle cx="328" cy="212" r="92"/>
-                            <path d="M415 184h104v-92h126"/>
-                            <path d="M434 318c58-78 127-91 226-22"/>
-                            <path d="M86 64h82v82H86z"/>
-                        </g>
-                        <g fill="#326867"><circle cx="112" cy="198" r="11"/><circle cx="240" cy="78" r="11"/><circle cx="519" cy="92" r="11"/><circle cx="660" cy="296" r="11"/></g>
-                        <g><rect x="542" y="30" width="48" height="48" rx="5" fill="#e66f4b"/><rect x="600" y="30" width="48" height="48" rx="5" fill="#d5a66a"/><rect x="658" y="30" width="48" height="48" rx="5" fill="#fffdf8"/></g>
-                        <path d="M0 388h174m314-274h49m-249 98h-45" stroke="#fffdf8" stroke-width="3" stroke-dasharray="8 10"/>
-                        <path d="M270 265l58-106 58 106z" fill="#e5c492" stroke="#326867" stroke-width="7"/>
-                    </svg>
-        ` : item.visualType === 'book' ? `
+        const visualContent = item.visualType === 'book' ? `
                     <div class="work-card-book-cover" role="img" aria-label="AI 훈민정음 책 표지를 활용한 편집형 북 커버">
                         <div class="work-card-book-lines" aria-hidden="true"></div>
                         <div class="work-card-book-dot work-card-book-dot-one" aria-hidden="true"></div>
@@ -75,7 +57,7 @@ function renderWorks() {
 
         projectDiv.innerHTML = `
             ${wrapperStart}
-                <div class="work-card-visual${item.externalService ? ' work-card-visual-kcode' : ''}">
+                <div class="work-card-visual">
                     ${visualContent}
                 </div>
                 <div class="work-card-info">
