@@ -135,7 +135,7 @@ body.lecture-page > header nav a[aria-current] { color: var(--color-teal-dark) !
 @media (min-width: 769px) and (max-width: 1000px) {
     .programs { gap: 16px; }
     .hero { grid-template-areas: "details books" "records records"; grid-template-rows: auto auto; }
-    .record-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+    .record-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
     .record-list li { display: block; padding-bottom: 0; }
     .course { padding: 20px; }
 }
